@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shiangi-deployment
+  namespace: shivangip
+  labels:
+    app: shivangi-nginx-dp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shivangi-nginx-dp
+  template:
+    metadata:
+      labels:
+        app: shivangi-nginx-dp
+    spec:
+      containers:
+        - name: shivangi-nginx
+          image: nginx:2.21.3
+          ports:
+          - containerPort: 80
+ 

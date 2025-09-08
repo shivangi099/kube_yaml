@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: shiangi-replica
+  namespace: shivangip
+  labels:
+    app: shivangi-nginx-rs
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shivangi-nginx-rs
+  template:
+    metadata:
+      labels:
+        app: shivangi-nginx-rs
+    spec:
+      containers:
+        - name: shivangi-user-rs
+          image: nginx:latest
+          ports:
+          - containerPort: 80
+ 
